@@ -54,11 +54,11 @@ anywhere, and does nothing at all in any other process.
 ## Building from source
 
 The tweak is built with [xmake](https://xmake.io) and the
-[revenant](https://github.com/kern0x1b/revenant) toolchain from a local
-checkout, named by `REVENANT_PATH` in `xmake.lua` (by default the `revenant`
-checkout beside this repo). The addon comes from that checkout's `toolchain/`
-directory, and the SDK, the ld64 linker, the ldid signing tool and LLVM it
-resolves are recorded in `xmake-requires.lock`. The toolchain checks the dylib
+[revenant](https://github.com/kern0x1b/revenant) toolchain. The package recipes
+(the SDK, the ld64 linker, the ldid signing tool, LLVM) come from the revenant
+repository at the commit `xmake-requires.lock` pins. The addon and `xmakew` come
+from a local checkout of that commit, named by `REVENANT_PATH` (by default the
+`revenant` checkout beside this repo). The toolchain checks the dylib
 where it links - Thumb interworking, no `LC_ENCRYPTION_INFO`, and every import
 against an iOS 6 dyld shared cache - then strips and signs the staged copy and
 writes the `.deb`. Xcode and Theos are not needed.

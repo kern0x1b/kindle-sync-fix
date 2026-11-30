@@ -3,7 +3,8 @@ set_version("1.0.2")
 set_policy("package.requires_lock", true)
 
 local revenant = os.getenv("REVENANT_PATH") or path.directory(os.scriptdir()) .. "/revenant"
-add_repositories("revenant " .. revenant)
+-- xmake-requires.lock pins the commit of revenant; REVENANT_PATH is a checkout of it.
+add_repositories("revenant https://github.com/kern0x1b/revenant.git main")
 add_addons("revenant", {sourcedir = path.join(revenant, "toolchain")})
 set_config("apple_minimum", "6.0")
 includes("@addon/revenant/apple-ios")
