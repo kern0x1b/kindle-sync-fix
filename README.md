@@ -80,11 +80,8 @@ even though MobileSubstrate is what loads it at runtime.
 "$REVENANT_PATH/xmakew" deb -P . -y
 ```
 
-Set `REVENANT_PREBUILT=kern0x1b/revenant` and
-`REVENANT_PREBUILT_ONLY=llvm,swift,ld64,swift-runtime,libcxx` to use released
-prebuilts instead of compiling the toolchain from source. From a worktree,
-`REVENANT_PATH` must name the checkout because the default is relative to the
-main checkout.
+From a worktree, `REVENANT_PATH` must name the checkout because the default is
+relative to the main checkout.
 
 The `.deb` is written to `build/`. The package version is `set_version()` in
 `xmake.lua`; `packaging/control` carries every other field.
