@@ -29,7 +29,7 @@ A MobileSubstrate tweak, armv7 iOS 6.0+, that fixes the Kindle app's "Sync to Fu
 ## Rules
 
 - The tweak is built on revenant. What it needs from revenant is an issue in revenant; a new revenant comes in by
-  moving this repository's pin. It is published from the `cydia` repository.
+  moving this repository's pin in `xmake-requires.lock`.
 - The app is never patched on disk; the tweak hooks it at run time. The cause is fixed where it is: no stubs,
   hard-coded answers or special cases for one test, no silenced error or loosened check.
 - Before writing a tool, look for an open-source implementation (MIT, BSD, Apache-2.0, zlib or public domain, licence
@@ -39,6 +39,7 @@ A MobileSubstrate tweak, armv7 iOS 6.0+, that fixes the Kindle app's "Sync to Fu
 - Stop only processes you started, by pid. Volumes, partitions, quotas and system settings (`diskutil`, `mdutil`,
   `tmutil` and the like) change only after the owner's explicit yes; nothing temporary is left at the system level.
 - Delete your own scratch and builds when the task ends; never delete a cache a build will use again.
-- Disk: all iOS work stays under 20 GB; this repository's share is 0.15 GB.
+- Tracked files hold no path of this machine and no link to a file outside the repository; an upstream is named by
+  its version or commit. Describing where a tool keeps its cache (`~/.revenant`, `~/.xmake`) is fine.
 - Never print the Wi-Fi password or the login number; never touch the owner's personal data, photos, files or accounts.
-  Remove a test app or probe and its data when its check is done; the owner's apps stay installed.
+  Remove a test app or probe and its data, and any screenshot, when its check is done; the owner's apps stay installed.
