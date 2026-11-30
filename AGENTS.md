@@ -25,3 +25,20 @@ A MobileSubstrate tweak, armv7 iOS 6.0+, that fixes the Kindle app's "Sync to Fu
 
 - Tracked files and identifiers name the author only as `kern0x1b`, never a real name.
 - A commit subject is a plain imperative line, no type prefix; the body says why.
+
+## Rules
+
+- The tweak is built on revenant. What it needs from revenant is an issue in revenant; a new revenant comes in by
+  moving this repository's pin. It is published from the `cydia` repository.
+- The app is never patched on disk; the tweak hooks it at run time. The cause is fixed where it is: no stubs,
+  hard-coded answers or special cases for one test, no silenced error or loosened check.
+- Before writing a tool, look for an open-source implementation (MIT, BSD, Apache-2.0, zlib or public domain, licence
+  kept with it); GPL, LGPL and leaked code is read, never copied. Every upstream is pinned to an exact version.
+- No rebase, amend, reset, stash or force push. Commit messages are in English. The repository is public: nothing
+  personal or secret is committed (phone numbers, device identifiers, Wi-Fi names, account data, keys).
+- Stop only processes you started, by pid. Volumes, partitions, quotas and system settings (`diskutil`, `mdutil`,
+  `tmutil` and the like) change only after the owner's explicit yes; nothing temporary is left at the system level.
+- Delete your own scratch and builds when the task ends; never delete a cache a build will use again.
+- Disk: all iOS work stays under 20 GB; this repository's share is 0.15 GB.
+- Never print the Wi-Fi password or the login number; never touch the owner's personal data, photos, files or accounts.
+  Remove a test app or probe and its data when its check is done; the owner's apps stay installed.
