@@ -7,8 +7,6 @@ A MobileSubstrate tweak, armv7 iOS 6.0+, that fixes the Kindle app's "Sync to Fu
 
 - `REVENANT_PATH` names a revenant checkout (needed in a worktree). Build and package:
   `"$REVENANT_PATH/xmakew" build -P . -y`, then `"$REVENANT_PATH/xmakew" deb -P . -y`. The `.deb` lands in `build/`.
-- `REVENANT_PREBUILT=kern0x1b/revenant` with `REVENANT_PREBUILT_ONLY=llvm,swift,ld64,swift-runtime,libcxx` takes the
-  toolchain from released prebuilts instead of compiling it.
 - The build checks every import against an iOS 6 `dyld_shared_cache_armv7` under the revenant checkout's
   `.cache/dyld/`; a missing cache shows up as an import-check failure.
 - There are no tests. Install on a device: `"$REVENANT_PATH/xmakew" device -P . install`, after claiming it
